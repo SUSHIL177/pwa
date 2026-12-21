@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D92626"/>
+      <stop offset="100%" stop-color="#9B1C1C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="34" y="34" width="444" height="444" rx="82" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"/>
+  <!-- Stylized folded quotation sheet -->
+  <path d="M126 112 h196 l64 64 v224 a20 20 0 0 1 -20 20 h-240 a20 20 0 0 1 -20 -20 v-268 a20 20 0 0 1 20 -20 z" fill="#FFFFFF"/>
+  <path d="M322 112 v52 a12 12 0 0 0 12 12 h52 z" fill="#E2E8F0"/>
+  <!-- Red header bar inside sheet -->
+  <rect x="158" y="156" width="136" height="18" rx="6" fill="#C81E1E"/>
+  <!-- Clean slate lines -->
+  <rect x="158" y="198" width="196" height="12" rx="6" fill="#2D3748"/>
+  <rect x="158" y="230" width="196" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="158" y="254" width="150" height="8" rx="4" fill="#CBD5E1"/>
+  <!-- Green total bar -->
+  <rect x="158" y="286" width="196" height="24" rx="6" fill="#DCFCE7" stroke="#86EFAC" stroke-width="2"/>
+  <rect x="172" y="294" width="84" height="8" rx="4" fill="#166534"/>
+  <rect x="298" y="294" width="44" height="8" rx="4" fill="#166534"/>
+  <!-- SE Bold Monogram at bottom of sheet -->
+  <text x="256" y="382" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="68" letter-spacing="4" fill="#C81E1E">SE</text>
+</svg>
