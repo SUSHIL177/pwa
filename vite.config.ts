@@ -199,7 +199,7 @@ self.addEventListener("fetch", (event) => {
 }
 
 export default defineConfig({
-  base: "./",
+  base: "/pwa/",
   plugins: [react(), copyTesseractAssetsPlugin(), sarangServiceWorkerPlugin()],
   server: {
     host: "0.0.0.0",
