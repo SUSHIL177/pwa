@@ -4,6 +4,7 @@ import type { DictionaryRule, LineItem, QuoteSection, VoiceLanguage } from "../t
 import type { TranslationBundle } from "../i18n/translations";
 import { formatIndianCurrency, getItemAmount, round2 } from "../utils/formatters";
 import { SmartTextInput } from "./SmartTextInput";
+import { LiveDecimalInput } from "./LiveDecimalInput";
 
 interface LineItemCardProps {
   item: LineItem;
@@ -58,17 +59,27 @@ export const LineItemCard: React.FC<LineItemCardProps> = ({
   const handleModeSwitch = (mode: "calculated" | "lump_sum") => {
     if (mode === item.mode) return;
     if (mode === "lump_sum") {
+      // Clear Unit & Rate immediately and keep Amount directly editable
       onChange({
         ...item,
         mode: "lump_sum",
+        unit: "",
+        qty: 0,
+        rate: 0,
         amount: computedAmount || item.amount || 0,
       });
     } else {
-      const qty = item.qty || 1;
-      const rate = item.rate || (qty > 0 && item.amount > 0 ? round2(item.amount / qty) : 0);
+      const qty = item.qty > 0 ? item.qty : 1;
+      const rate =
+        item.rate > 0
+          ? item.rate
+          : item.amount > 0
+            ? round2(item.amount / qty)
+            : 0;
       onChange({
         ...item,
         mode: "calculated",
+        unit: item.unit || unitSuggestions[0] || "Sq. Ft.",
         qty,
         rate,
         amount: round2(qty * rate),
@@ -180,20 +191,21 @@ export const LineItemCard: React.FC<LineItemCardProps> = ({
                   {t.amountDirectEditHint}
                 </span>
               </label>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="any"
-                min="0"
-                value={computedAmount === 0 ? "" : computedAmount}
+              <LiveDecimalInput
+                value={computedAmount}
                 placeholder="0.00"
-                onChange={(e) => {
-                  const directAmt = e.target.value === "" ? 0 : parseFloat(e.target.value);
+                ariaLabel={t.amountLabel}
+                onNumericChange={(directAmt) => {
                   if (item.qty > 0) {
                     const nextRate = round2(directAmt / item.qty);
                     onChange({ ...item, rate: nextRate, amount: round2(directAmt) });
                   } else {
-                    onChange({ ...item, qty: 1, rate: round2(directAmt), amount: round2(directAmt) });
+                    onChange({
+                      ...item,
+                      qty: 1,
+                      rate: round2(directAmt),
+                      amount: round2(directAmt),
+                    });
                   }
                 }}
                 className="w-full min-h-[46px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 text-[16px] font-extrabold text-right tabular-nums-lining text-emerald-900 focus:border-emerald-600 outline-none"
@@ -204,15 +216,11 @@ export const LineItemCard: React.FC<LineItemCardProps> = ({
           <div className="grid grid-cols-2 gap-2.5">
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-600 block">{t.qtyLabel}</label>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="any"
-                min="0"
-                value={item.qty === 0 ? "" : item.qty}
+              <LiveDecimalInput
+                value={item.qty}
                 placeholder="0"
-                onChange={(e) => {
-                  const qty = e.target.value === "" ? 0 : parseFloat(e.target.value);
+                ariaLabel={t.qtyLabel}
+                onNumericChange={(qty) => {
                   onChange({ ...item, qty, amount: round2(qty * item.rate) });
                 }}
                 className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 text-[16px] font-bold text-right tabular-nums-lining text-slate-900 focus:border-brand-red focus:ring-2 focus:ring-red-100 outline-none"
@@ -221,15 +229,11 @@ export const LineItemCard: React.FC<LineItemCardProps> = ({
 
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-600 block">{t.rateLabel}</label>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="any"
-                min="0"
-                value={item.rate === 0 ? "" : item.rate}
+              <LiveDecimalInput
+                value={item.rate}
                 placeholder="0"
-                onChange={(e) => {
-                  const rate = e.target.value === "" ? 0 : parseFloat(e.target.value);
+                ariaLabel={t.rateLabel}
+                onNumericChange={(rate) => {
                   onChange({ ...item, rate, amount: round2(item.qty * rate) });
                 }}
                 className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3 text-[16px] font-bold text-right tabular-nums-lining text-slate-900 focus:border-brand-red focus:ring-2 focus:ring-red-100 outline-none"
@@ -259,16 +263,12 @@ export const LineItemCard: React.FC<LineItemCardProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-600 block">{t.amountLabel}</label>
-            <input
-              type="number"
-              inputMode="decimal"
-              step="any"
-              min="0"
-              value={item.amount === 0 ? "" : item.amount}
+            <LiveDecimalInput
+              value={item.amount}
               placeholder="0.00"
-              onChange={(e) => {
-                const amount = e.target.value === "" ? 0 : parseFloat(e.target.value);
-                onChange({ ...item, amount: round2(amount) });
+              ariaLabel={t.amountLabel}
+              onNumericChange={(amount) => {
+                onChange({ ...item, unit: "", rate: 0, amount: round2(amount) });
               }}
               className="w-full min-h-[46px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 text-[16px] font-extrabold text-right tabular-nums-lining text-emerald-900 focus:border-emerald-600 outline-none"
             />

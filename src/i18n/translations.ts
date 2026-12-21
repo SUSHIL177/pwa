@@ -276,6 +276,45 @@ export interface TranslationBundle {
   guideTitle: string;
   guideSubtitle: string;
   guideSections: GuideSection[];
+
+  // OCR Upload / Note Scanner
+  uploadNoteBtn: string;
+  uploadNoteSub: string;
+  ocrModalTitle: string;
+  ocrFreeLocalBadge: string;
+  ocrTipText: string;
+  ocrTakePhotoBtn: string;
+  ocrChoosePhotoBtn: string;
+  ocrDropHint: string;
+  ocrEnhanceLabel: string;
+  ocrScanningTitle: string;
+  ocrStagePreprocessing: string;
+  ocrStageLoading: string;
+  ocrStageRecognizing: string;
+  ocrStageParsing: string;
+  ocrImagePreviewTitle: string;
+  ocrZoomFit: string;
+  ocrConfidenceLabel: string;
+  ocrRawTextToggle: string;
+  ocrReparseBtn: string;
+  ocrRescanEnhancedBtn: string;
+  ocrRescanRawBtn: string;
+  ocrTargetDocLabel: string;
+  ocrTargetNewDocOption: string;
+  ocrAssignAllLabel: string;
+  ocrApplyAllBtn: string;
+  ocrAddBlankRowBtn: string;
+  ocrReviewTitle: string;
+  ocrNoRowsTitle: string;
+  ocrNoRowsDesc: string;
+  ocrVerifyHint: string;
+  ocrAddToQuoteBtn: string;
+  ocrScanAnotherBtn: string;
+  ocrAddedToast: string;
+  ocrErrorTitle: string;
+  ocrErrorMsg: string;
+  ocrRetryBtn: string;
+  ocrRowLowConfidence: string;
 }
 
 export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
@@ -648,6 +687,47 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
         ],
       },
     ],
+
+    uploadNoteBtn: "Upload Note / Photo",
+    uploadNoteSub: "Convert handwritten note or photo into items (Free OCR)",
+    ocrModalTitle: "Scan Note / Photo to Quotation",
+    ocrFreeLocalBadge: "100% Free & Local — Runs in Browser",
+    ocrTipText:
+      "Clear, well-lit photos work best. Always verify handwritten numbers before clicking Add.",
+    ocrTakePhotoBtn: "Take Photo (Camera)",
+    ocrChoosePhotoBtn: "Choose Photo / Gallery",
+    ocrDropHint: "Supports JPG, PNG, WebP — drag & drop a photo here or tap a button above.",
+    ocrEnhanceLabel: "Auto-enhance contrast for paper notes",
+    ocrScanningTitle: "Reading photo locally...",
+    ocrStagePreprocessing: "Sharpening photo contrast...",
+    ocrStageLoading: "Loading local OCR engine (first time may take a few seconds)...",
+    ocrStageRecognizing: "Extracting text from photo...",
+    ocrStageParsing: "Formatting & parsing line items...",
+    ocrImagePreviewTitle: "Uploaded Photo (Verify Numbers)",
+    ocrZoomFit: "Fit",
+    ocrConfidenceLabel: "OCR Confidence",
+    ocrRawTextToggle: "Show / Edit Extracted Raw Text",
+    ocrReparseBtn: "Re-parse Lines",
+    ocrRescanEnhancedBtn: "Re-scan (Enhanced)",
+    ocrRescanRawBtn: "Re-scan (Original)",
+    ocrTargetDocLabel: "Add items into:",
+    ocrTargetNewDocOption: "+ New Quotation Draft",
+    ocrAssignAllLabel: "Move all rows to:",
+    ocrApplyAllBtn: "Apply",
+    ocrAddBlankRowBtn: "+ Add Row",
+    ocrReviewTitle: "Review & Edit Parsed Items",
+    ocrNoRowsTitle: "No line items detected automatically",
+    ocrNoRowsDesc:
+      "Handwriting or lighting may have affected OCR. Open 'Raw Text' above to fix text and re-parse, or tap '+ Add Row' to type items while viewing the photo.",
+    ocrVerifyHint: "Edit any misread digit below — totals recalculate instantly.",
+    ocrAddToQuoteBtn: "Add to Quotation",
+    ocrScanAnotherBtn: "Scan Another",
+    ocrAddedToast: "Added OCR items to quotation",
+    ocrErrorTitle: "Could not read photo",
+    ocrErrorMsg:
+      "Please try a clearer, brighter photo. Note: the very first scan needs the local OCR files to load.",
+    ocrRetryBtn: "Try Again",
+    ocrRowLowConfidence: "Check digits",
   },
 
   hi: {
@@ -1009,5 +1089,45 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
         ],
       },
     ],
+
+    uploadNoteBtn: "पर्ची / फ़ोटो अपलोड करें",
+    uploadNoteSub: "हाथ से लिखी पर्ची को कोटेशन में बदलें (मुफ़्त OCR)",
+    ocrModalTitle: "पर्ची / फ़ोटो से कोटेशन बनाएँ",
+    ocrFreeLocalBadge: "100% मुफ़्त व लोकल — आपके फ़ोन में ही चलता है",
+    ocrTipText:
+      "साफ़ और अच्छी रोशनी वाली फ़ोटो सबसे अच्छा काम करती है। 'जोड़ें' दबाने से पहले हाथ से लिखे नंबर ज़रूर जाँच लें।",
+    ocrTakePhotoBtn: "कैमरे से फ़ोटो लें",
+    ocrChoosePhotoBtn: "गैलरी से फ़ोटो चुनें",
+    ocrDropHint: "JPG, PNG, WebP फ़ोटो चुनें या ऊपर के बटन दबाएँ।",
+    ocrEnhanceLabel: "काग़ज़ की पर्ची के लिए अपने-आप साफ़ करें",
+    ocrScanningTitle: "फ़ोटो पढ़ा जा रहा है...",
+    ocrStagePreprocessing: "फ़ोटो की साफ़-सफ़ाई और कंट्रास्ट बढ़ा रहे हैं...",
+    ocrStageLoading: "लोकल OCR इंजन चालू हो रहा है (पहली बार कुछ सेकंड लग सकते हैं)...",
+    ocrStageRecognizing: "फ़ोटो से टेक्स्ट पढ़ा जा रहा है...",
+    ocrStageParsing: "आइटम और रेट अलग किए जा रहे हैं...",
+    ocrImagePreviewTitle: "अपलोड की गई फ़ोटो (नंबर मिलाएँ)",
+    ocrZoomFit: "फ़िट",
+    ocrConfidenceLabel: "OCR सटीकता",
+    ocrRawTextToggle: "निकला हुआ कच्चा टेक्स्ट देखें / बदलें",
+    ocrReparseBtn: "फिर से आइटम बनाएँ",
+    ocrRescanEnhancedBtn: "साफ़ करके फिर पढ़ें",
+    ocrRescanRawBtn: "मूल फ़ोटो फिर पढ़ें",
+    ocrTargetDocLabel: "किस कोटेशन में जोड़ें:",
+    ocrTargetNewDocOption: "+ नया कोटेशन ड्राफ्ट",
+    ocrAssignAllLabel: "सभी आइटम भेजें:",
+    ocrApplyAllBtn: "लागू करें",
+    ocrAddBlankRowBtn: "+ नई लाइन जोड़ें",
+    ocrReviewTitle: "मिले हुए आइटम जाँचें और बदलें",
+    ocrNoRowsTitle: "कोई आइटम अपने-आप नहीं मिला",
+    ocrNoRowsDesc:
+      "लिखावट या रोशनी के कारण शब्द ठीक से नहीं पढ़े गए। ऊपर 'कच्चा टेक्स्ट' खोलकर सुधारें या '+ नई लाइन जोड़ें' दबाकर फ़ोटो देखकर लिख लें।",
+    ocrVerifyHint: "कोई भी ग़लत अंक यहाँ सुधारें — कुल राशि तुरंत बदलती है।",
+    ocrAddToQuoteBtn: "कोटेशन में जोड़ें",
+    ocrScanAnotherBtn: "दूसरी फ़ोटो स्कैन करें",
+    ocrAddedToast: "फ़ोटो से आइटम कोटेशन में जोड़े गए",
+    ocrErrorTitle: "फ़ोटो पढ़ने में दिक्कत आई",
+    ocrErrorMsg: "कृपया साफ़ और रोशनी वाली फ़ोटो के साथ फिर से कोशिश करें।",
+    ocrRetryBtn: "फिर से कोशिश करें",
+    ocrRowLowConfidence: "नंबर जाँचें",
   },
 };

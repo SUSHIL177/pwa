@@ -4,6 +4,7 @@ import type {
   AppSettings,
   AppView,
   DocumentType,
+  LineItem,
   QuoteDocument,
   ToastState,
   VoiceLanguage,
@@ -30,6 +31,7 @@ import { HelpGuideView } from "./components/HelpGuideView";
 import { SettingsView } from "./components/SettingsView";
 import { Toast } from "./components/Toast";
 import { ConfirmDialog } from "./components/ConfirmDialog";
+import { OcrUploadModal } from "./components/OcrUploadModal";
 
 export const App: React.FC = () => {
   const [ready, setReady] = useState(false);
@@ -44,6 +46,7 @@ export const App: React.FC = () => {
   const [swRegistration, setSwRegistration] = useState<ServiceWorkerRegistration | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<QuoteDocument | null>(null);
+  const [homeOcrOpen, setHomeOcrOpen] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
 
   const t = TRANSLATIONS[settings.language];
@@ -273,6 +276,57 @@ export const App: React.FC = () => {
     showToast({ message: t.savedToast, detail: "Elite Square (₹1,32,150.00)", tone: "success" });
   };
 
+  const handleAddOcrItemsFromHome = (newItems: LineItem[], targetDocId: string | "NEW") => {
+    const prevDocs = documents;
+    if (targetDocId === "NEW") {
+      const base = createEmptyDocument(settings);
+      const { number, updatedSettings } = nextDocNumber("QUOTATION", settings);
+      const fresh: QuoteDocument = {
+        ...base,
+        docType: "QUOTATION",
+        customDocTitle: "QUOTATION",
+        docNumber: number,
+        items: [...newItems],
+      };
+      persistSettings(updatedSettings);
+      persistDocuments([fresh, ...documents]);
+      setActiveDocId(fresh.id);
+      setActiveView("editor");
+      showToast({
+        message: t.ocrAddedToast,
+        detail: `+${newItems.length} ${t.itemsCountSuffix}`,
+        tone: "success",
+        onUndo: () => {
+          persistDocuments(prevDocs);
+          setActiveDocId(prevDocs[0]?.id ?? null);
+          setActiveView("list");
+        },
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const target = documents.find((d) => d.id === targetDocId);
+    if (!target) return;
+    const updatedDoc: QuoteDocument = {
+      ...target,
+      items: [...target.items, ...newItems],
+      updatedAt: new Date().toISOString(),
+    };
+    persistDocuments(documents.map((d) => (d.id === target.id ? updatedDoc : d)));
+    setActiveDocId(target.id);
+    setActiveView("editor");
+    showToast({
+      message: t.ocrAddedToast,
+      detail: `+${newItems.length} ${t.itemsCountSuffix}`,
+      tone: "success",
+      onUndo: () => {
+        persistDocuments(prevDocs);
+      },
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const activeDoc = documents.find((d) => d.id === activeDocId) ?? documents[0] ?? null;
 
   if (!ready) {
@@ -305,6 +359,7 @@ export const App: React.FC = () => {
             t={t}
             documents={documents}
             onCreateNew={handleCreateNew}
+            onOpenOcrUpload={() => setHomeOcrOpen(true)}
             onEdit={(doc) => {
               setActiveDocId(doc.id);
               setActiveView("editor");
@@ -386,6 +441,16 @@ export const App: React.FC = () => {
         danger
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}
+      />
+
+      <OcrUploadModal
+        open={homeOcrOpen}
+        t={t}
+        dictionary={settings.dictionary}
+        unitSuggestions={settings.units}
+        availableDocs={documents}
+        onAddItems={handleAddOcrItemsFromHome}
+        onClose={() => setHomeOcrOpen(false)}
       />
     </div>
   );

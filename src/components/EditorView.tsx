@@ -17,6 +17,7 @@ import {
   RotateCcw,
   PenTool,
   Layers,
+  Camera,
 } from "lucide-react";
 import type {
   AppSettings,
@@ -48,11 +49,14 @@ import {
   formatIndianCurrency,
   getDocSections,
   getOrderedItems,
+  parseNumericInput,
   round2,
+  sanitizeDecimalDraft,
 } from "../utils/formatters";
 import { SmartTextInput } from "./SmartTextInput";
 import { LineItemCard } from "./LineItemCard";
 import { VoiceAssistantModal } from "./VoiceAssistantModal";
+import { OcrUploadModal } from "./OcrUploadModal";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { parseVoiceCommand } from "../utils/voiceParser";
 
@@ -111,6 +115,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
 }) => {
   const titleListId = useId();
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [ocrOpen, setOcrOpen] = useState(false);
   const [summaryExpanded, setSummaryExpanded] = useState(false);
   const [newSectionTitle, setNewSectionTitle] = useState("");
   const [showAddSection, setShowAddSection] = useState(false);
@@ -727,20 +732,15 @@ export const EditorView: React.FC<EditorViewProps> = ({
                     </button>
                   ))}
                   <input
-                    type="number"
+                    type="text"
                     inputMode="decimal"
-                    min="0"
-                    max="100"
-                    step="0.1"
                     value={customGstInput}
                     placeholder={t.gstCustomLabel}
                     onChange={(e) => {
-                      const val = e.target.value;
-                      setCustomGstInput(val);
-                      const parsed = parseFloat(val);
-                      if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 100) {
-                        onChange({ ...doc, gstRate: parsed });
-                      }
+                      const sanitized = sanitizeDecimalDraft(e.target.value);
+                      setCustomGstInput(sanitized);
+                      const parsed = sanitized === "" ? 0 : Math.min(100, parseNumericInput(sanitized));
+                      onChange({ ...doc, gstRate: parsed });
                     }}
                     className="w-24 min-h-[40px] rounded-lg border border-sky-300 bg-white px-2.5 text-sm font-bold text-slate-900 tabular-nums-lining outline-none focus:border-sky-600"
                   />
@@ -937,29 +937,54 @@ export const EditorView: React.FC<EditorViewProps> = ({
         />
       </section>
 
-      {/* VOICE BUTTON */}
-      <button
-        type="button"
-        onClick={() => setVoiceOpen(true)}
-        className="w-full min-h-[68px] rounded-2xl bg-gradient-to-r from-brand-red to-red-700 hover:from-red-700 hover:to-red-800 text-white shadow-lg px-5 py-3 flex items-center justify-between gap-3 transition active:scale-[0.99]"
-      >
-        <div className="flex items-center gap-3.5 text-left min-w-0">
-          <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-            <Mic className="w-6 h-6" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-base sm:text-lg font-extrabold leading-tight truncate">
-              {t.speakButtonTitle}
+      {/* VOICE & OCR PHOTO UPLOAD BUTTONS */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={() => setVoiceOpen(true)}
+          className="w-full min-h-[68px] rounded-2xl bg-gradient-to-r from-brand-red to-red-700 hover:from-red-700 hover:to-red-800 text-white shadow-lg px-4 py-3 flex items-center justify-between gap-2.5 transition active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-3 text-left min-w-0">
+            <div className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <Mic className="w-5 h-5" />
             </div>
-            <div className="text-xs sm:text-sm text-red-100 font-medium leading-tight mt-0.5 truncate">
-              {t.speakButtonSub}
+            <div className="min-w-0">
+              <div className="text-[15px] font-extrabold leading-tight truncate">
+                {t.speakButtonTitle}
+              </div>
+              <div className="text-[11px] sm:text-xs text-red-100 font-medium leading-tight mt-0.5 truncate">
+                {t.speakButtonSub}
+              </div>
             </div>
           </div>
-        </div>
-        <span className="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold shrink-0">
-          {settings.voiceLanguage === "hi-IN" ? "हिंदी / EN" : "en-IN"}
-        </span>
-      </button>
+          <span className="px-2 py-1 rounded-full bg-white/20 text-[10px] font-bold shrink-0">
+            {settings.voiceLanguage === "hi-IN" ? "हिंदी / EN" : "en-IN"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setOcrOpen(true)}
+          className="w-full min-h-[68px] rounded-2xl bg-gradient-to-r from-brand-slate to-slate-700 hover:from-slate-700 hover:to-slate-800 text-white shadow-lg px-4 py-3 flex items-center justify-between gap-2.5 transition active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-3 text-left min-w-0">
+            <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <Camera className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[15px] font-extrabold leading-tight truncate">
+                {t.uploadNoteBtn}
+              </div>
+              <div className="text-[11px] sm:text-xs text-slate-200 font-medium leading-tight mt-0.5 truncate">
+                {t.uploadNoteSub}
+              </div>
+            </div>
+          </div>
+          <span className="px-2 py-1 rounded-full bg-emerald-500/30 text-emerald-100 text-[10px] font-bold shrink-0">
+            OCR
+          </span>
+        </button>
+      </div>
 
       {/* OPTIONAL QUICK-FILL PRESETS */}
       {(settings.presets.length > 0 ? settings.presets : DEFAULT_PRESETS).length > 0 &&
@@ -1429,6 +1454,29 @@ export const EditorView: React.FC<EditorViewProps> = ({
         onVoiceLanguageChange={onVoiceLanguageChange}
         onExecutePhrase={handleExecuteVoicePhrase}
         onClose={() => setVoiceOpen(false)}
+      />
+
+      {/* OCR Image / Handwritten Note Upload Modal */}
+      <OcrUploadModal
+        open={ocrOpen}
+        t={t}
+        dictionary={settings.dictionary}
+        unitSuggestions={settings.units}
+        activeDoc={doc}
+        onAddItems={(newItems) => {
+          const prevDoc = doc;
+          onChange({
+            ...doc,
+            items: [...doc.items, ...newItems],
+          });
+          onToast({
+            message: t.ocrAddedToast,
+            detail: `+${newItems.length} ${t.itemsCountSuffix}`,
+            tone: "success",
+            onUndo: () => onChange(prevDoc),
+          });
+        }}
+        onClose={() => setOcrOpen(false)}
       />
 
       {/* Delete Confirmation Modal (items, sections, notes) */}

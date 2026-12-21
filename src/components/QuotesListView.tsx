@@ -9,6 +9,7 @@ import {
   MapPin,
   Calendar,
   FileText,
+  Camera,
 } from "lucide-react";
 import type { DocumentType, QuoteDocument } from "../types";
 import type { TranslationBundle } from "../i18n/translations";
@@ -23,6 +24,7 @@ interface QuotesListViewProps {
   t: TranslationBundle;
   documents: QuoteDocument[];
   onCreateNew: (type?: DocumentType) => void;
+  onOpenOcrUpload: () => void;
   onEdit: (doc: QuoteDocument) => void;
   onPreview: (doc: QuoteDocument) => void;
   onDuplicate: (doc: QuoteDocument) => void;
@@ -33,6 +35,7 @@ export const QuotesListView: React.FC<QuotesListViewProps> = ({
   t,
   documents,
   onCreateNew,
+  onOpenOcrUpload,
   onEdit,
   onPreview,
   onDuplicate,
@@ -99,14 +102,24 @@ export const QuotesListView: React.FC<QuotesListViewProps> = ({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onCreateNew("QUOTATION")}
-          className="min-h-[54px] px-6 rounded-2xl bg-brand-red hover:bg-brand-red-dark text-white font-extrabold text-base shadow-md inline-flex items-center justify-center gap-2 transition active:scale-[0.98] shrink-0"
-        >
-          <Plus className="w-5 h-5 stroke-[2.5]" />
-          <span>{t.newQuoteBtn.replace(/^\+\s*/, "")}</span>
-        </button>
+        <div className="flex flex-row sm:flex-col gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => onCreateNew("QUOTATION")}
+            className="flex-1 min-h-[50px] px-5 rounded-2xl bg-brand-red hover:bg-brand-red-dark text-white font-extrabold text-sm sm:text-base shadow-md inline-flex items-center justify-center gap-2 transition active:scale-[0.98] whitespace-nowrap"
+          >
+            <Plus className="w-5 h-5 stroke-[2.5]" />
+            <span>{t.newQuoteBtn.replace(/^\+\s*/, "")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onOpenOcrUpload}
+            className="flex-1 min-h-[46px] px-4 rounded-2xl bg-brand-slate hover:bg-slate-700 text-white font-bold text-xs sm:text-sm shadow-sm inline-flex items-center justify-center gap-2 transition active:scale-[0.98] whitespace-nowrap"
+          >
+            <Camera className="w-4 h-4 shrink-0" />
+            <span>{t.uploadNoteBtn}</span>
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2.5">
