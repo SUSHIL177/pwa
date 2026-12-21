@@ -149,15 +149,51 @@ export function numberToIndianWords(amount: number): string {
 }
 
 export function round2(n: number): number {
+  if (!Number.isFinite(n)) return 0;
   return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+/**
+ * Strips accidental spaces, commas, currency symbols, and invalid characters
+ * from user-typed/pasted decimal input while keeping a single decimal point.
+ * Preserves in-progress drafts like "12." or "12.0".
+ */
+export function sanitizeDecimalDraft(raw: string): string {
+  const cleaned = raw.replace(/[\s,₹Rsrs]+/g, "").replace(/[^0-9.]/g, "");
+  const dotIdx = cleaned.indexOf(".");
+  if (dotIdx === -1) return cleaned;
+  return cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, "");
+}
+
+/**
+ * Safely parses any numeric string/number (handling commas, spaces, ₹, empty strings)
+ * without ever returning NaN or negative values.
+ */
+export function parseNumericInput(raw: string | number | null | undefined): number {
+  if (typeof raw === "number") {
+    return Number.isFinite(raw) && raw >= 0 ? raw : 0;
+  }
+  if (typeof raw !== "string") return 0;
+  const cleaned = raw
+    .replace(/[\s,₹]+/g, "")
+    .replace(/rs\.?/gi, "")
+    .replace(/[^0-9.]/g, "");
+  if (!cleaned || cleaned === ".") return 0;
+  const dotIdx = cleaned.indexOf(".");
+  const normalized =
+    dotIdx === -1
+      ? cleaned
+      : cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, "");
+  const parsed = parseFloat(normalized);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
 }
 
 export function getItemAmount(item: LineItem): number {
   if (item.mode === "lump_sum") {
-    return round2(Math.max(0, Number(item.amount) || 0));
+    return round2(parseNumericInput(item.amount));
   }
-  const qty = Math.max(0, Number(item.qty) || 0);
-  const rate = Math.max(0, Number(item.rate) || 0);
+  const qty = parseNumericInput(item.qty);
+  const rate = parseNumericInput(item.rate);
   return round2(qty * rate);
 }
 

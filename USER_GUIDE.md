@@ -115,6 +115,19 @@ Every section, field, preset, and unit is open-ended — use it for **civil work
 - **Full CRUD in Settings:** Add, edit, and delete any **Unit suggestion**, **Preset work item**, or **Hindi → English Dictionary rule** (all deletions ask *"Are you sure?"* with Undo).
 - **Complete Delete Controls (With Confirmation):** Every Delete button (`🗑️`) — saved quotation/bill, line item, entire section, note bullet, preset, unit, and dictionary rule — prompts for confirmation and supports Undo.
 
+### Upload Note / Photo → Quotation (Free Client-Side OCR)
+1. Tap **`Upload Note / Photo`** on either the **Home Screen** or the **Editor**.
+2. Choose **Take Photo (Camera)** on Android or **Choose Photo / Gallery** (`accept="image/*"`).
+3. Review the zoomable photo at the top alongside the parsed editable rows (supports `60 x 50`, `60 * 50`, `80 @ 190`, `160 rft 85`, table rows, and Lump Sum lines like `Rapat 6000` / `Material 55000`).
+4. Fix any misread handwritten digits, switch rows between `Qty × Rate` and `Lump Sum`, delete bad rows, pick sections, and tap **`Add to Quotation`**.
+5. *Tip: Clear, well-lit photos work best. Always verify handwritten numbers before clicking Add.*
+6. Runs **100% free & locally in your browser** via `tesseract.js` — zero paid APIs or photo uploads.
+
+### Real-Time Instant Auto-Calculation
+- Every keystroke updates **Amount (`Qty × Rate`)**, **Section Sub-Totals**, **Grand Total (+ optional GST)**, and Indian-system **Amount in Words** instantaneously.
+- Switching an item to **Lump Sum** clears `Unit` and `Rate` and makes `Amount` directly editable.
+- Accidental spaces, commas, and `₹` signs are sanitized automatically with zero `NaN` errors.
+
 ---
 
 ## 6. How to Preview, Save PDF & Share on WhatsApp
